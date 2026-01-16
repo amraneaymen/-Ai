@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modernist Product Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #f4f4f4;
+      --foreground: #111;
+      --card: #ffffff;
+      --card-foreground: #111;
+      --muted: #e5e5e5;
+      --muted-foreground: #666;
+      --primary: #111;
+      --primary-foreground: #f4f4f4;
+      --border: rgba(0,0,0,0.1);
+      --radius: 12px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dark {
+      --background: #111;
+      --foreground: #f4f4f4;
+      --card: #1e1e1e;
+      --card-foreground: #f4f4f4;
+      --muted: #2a2a2a;
+      --muted-foreground: #aaa;
+      --primary: #f4f4f4;
+      --primary-foreground: #111;
+      --border: rgba(255,255,255,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      transition: background var(--transition), color var(--transition);
+      line-height: 1.5;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: rgba(var(--background), 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    #themeToggle {
+      padding: 8px 16px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      border-radius: 8px;
+      font-weight: 500;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #themeToggle:hover {
+      background: var(--muted);
+    }
+
+    main {
+      padding: 140px 5% 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted-foreground);
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 992px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .card-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--muted);
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .card-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .card-content p {
+      color: var(--muted-foreground);
+      font-weight: 500;
+    }
+
+    .btn-add {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background: var(--muted);
+      border: none;
+      border-radius: 8px;
+      color: var(--foreground);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-add:hover {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted-foreground);
+      font-size: 0.9rem;
+    }
+
+    /* Animation Delays */
+    .card:nth-child(1) { transition-delay: 0.1s; }
+    .card:nth-child(2) { transition-delay: 0.2s; }
+    .card:nth-child(3) { transition-delay: 0.3s; }
+  </style>
+</head>
+<body class="light">
+
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">M</div>
+      Modernist
+    </div>
+    <button id="themeToggle">🌙 Dark Mode</button>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h1>Product Gallery</h1>
+      <p>A curated selection of essentials for your daily ritual. Designed for clarity and calm.</p>
+    </section>
+
+    <div class="gallery">
+      <div class="card">
+        <div class="card-image">
+          <img src="minimalist_modern_pr_d7129cd1.jpg"Ceramic Diffuser">
+        </div>
+        <div class="card-content">
+          <h3>Ceramic Diffuser</h3>
+          <p>$29.99</p>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image">
+          <img src="minimalist_modern_pr_0c00db1d.jpg" alt="Linen Spray">
+        </div>
+        <div class="card-content">
+          <h3>Linen Spray</h3>
+          <p>$39.99</p>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image">
+          <img src="minimalist_modern_pr_7b7a571b.jpg" alt="Botanical Serum">
+        </div>
+        <div class="card-content">
+          <h3>Botanical Serum</h3>
+          <p>$49.99</p>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Modernist Gallery. Crafted with intention.</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+    const body = document.body;
+
+    // Theme Toggle
+    toggleBtn.addEventListener("click", () => {
+      body.classList.toggle("dark");
+      body.classList.toggle("light");
+
+      if (body.classList.contains("dark")) {
+        toggleBtn.textContent = "☀️ Light Mode";
+      } else {
+        toggleBtn.textContent = "🌙 Dark Mode";
+      }
+    });
+
+    // Fade-in cards on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.card');
+      setTimeout(() => {
+        cards.forEach(card => card.classList.add('visible'));
+      }, 100);
+    });
+  </script>
+</body>
+</html>
